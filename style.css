@@ -1,0 +1,60 @@
+@import url('./assets/fonts/fonts.css');
+:root{color-scheme:dark;--gold:#ffe9a0;--red:#d9333f;--ink:#3a2430}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#070d26}
+body{font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+.page-shell{width:100%;display:flex;justify-content:center;align-items:flex-start;min-height:100svh}
+.canvas{position:relative;width:min(100vw,540px);aspect-ratio:540/1410;height:auto;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#070d26 0%,#172a5c 55%,#2b3f78 100%);color:#fff;container-type:inline-size}
+.aurora{position:absolute;left:-12%;width:124%;height:28%;border-radius:50%;filter:blur(24px);opacity:.38;pointer-events:none}
+.aurora-one{top:4%;border-top:8cqw solid #3fe0b0;transform:rotate(-10deg);animation:aurora 11s ease-in-out infinite}
+.aurora-two{top:13%;border-top:7cqw solid #8a6cff;transform:rotate(8deg);animation:aurora 13s ease-in-out infinite reverse}
+@keyframes aurora{50%{translate:5% 2%}}
+.moon{position:absolute;left:5.2%;top:2.1%;width:16.5%;aspect-ratio:1;border-radius:50%;background:#fff3c4;opacity:.95;box-shadow:0 0 0 12px #fff3c41c,0 0 45px #fff3c455}
+.moon:after{content:"";position:absolute;width:88%;height:88%;left:26%;top:-12%;border-radius:50%;background:#070d26}
+.stars,.snowflakes{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;color:var(--gold);animation:twinkle 1.7s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.72)}}
+.shooting-star{position:absolute;top:7%;right:-18%;width:20%;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(25deg);animation:shoot 9s linear infinite;opacity:0}
+@keyframes shoot{0%,75%{translate:0 0;opacity:0}80%{opacity:1}100%{translate:-75cqw 32cqw;opacity:0}}
+.greeting{position:absolute;top:8%;left:0;width:100%;height:22%;text-align:center;font-weight:900;line-height:1.02;text-shadow:0 3px 18px #fff3}
+.greeting-line{font-size:15.5cqw;letter-spacing:-.045em}
+.greeting-line.christmas{font-size:14.2cqw;margin-top:1.5cqw}
+.santa{position:absolute;width:10%;height:13%;z-index:2;animation:bob 3s ease-in-out infinite}
+.santa-top{left:30%;top:1%}.santa-hanging{right:12%;top:61%;transform:scale(.88);animation:swing 2.4s ease-in-out infinite;transform-origin:top center}
+@keyframes bob{50%{translate:0 -5px}}@keyframes swing{50%{rotate:7deg}}
+.santa-face{position:absolute;z-index:3;left:24%;top:22%;width:53%;aspect-ratio:1;border-radius:50%;background:#ffd9bd}
+.santa-face i{position:absolute;top:42%;width:10%;height:10%;background:#20202a;border-radius:50%}.santa-face i:first-child{left:25%}.santa-face i:nth-child(2){right:25%}
+.santa-face b{position:absolute;left:42%;top:55%;width:18%;height:14%;background:#f09a86;border-radius:50%}
+.santa-beard{position:absolute;z-index:4;left:20%;top:38%;width:61%;height:37%;background:#fff;border-radius:15% 15% 50% 50%;clip-path:polygon(0 0,100% 0,88% 70%,50% 100%,12% 70%)}
+.santa-hat{position:absolute;z-index:5;left:20%;top:8%;width:65%;height:25%;background:var(--red);border-radius:90% 90% 10% 10%;transform:rotate(-12deg)}
+.santa-hat:after{content:"";position:absolute;right:-13%;top:55%;width:25%;aspect-ratio:1;border-radius:50%;background:#fff}
+.santa-hat:before{content:"";position:absolute;left:-3%;bottom:-25%;width:105%;height:35%;border-radius:8px;background:#fff}
+.santa-body{position:absolute;left:17%;top:57%;width:68%;height:42%;border-radius:35% 35% 12% 12%;background:var(--red);border-bottom:5px solid #20202a}
+.santa-legs{position:absolute;left:20%;bottom:-5%;width:65%;height:12%;border-radius:8px;background:#20202a}
+.candy-cane{position:absolute;left:50%;top:-50%;height:95%;width:35%;border:3px dashed #fff;border-left:0;border-bottom:0;border-radius:0 22px 0 0;transform:rotate(4deg)}
+.letter{position:absolute;left:8.15%;top:28.9%;width:83.7%;min-height:31%;padding:1.65cqw;border-radius:4cqw;background:repeating-linear-gradient(45deg,#c8283a 0 2.2cqw,#fffaf0 2.2cqw 4.4cqw)}
+.letter-inner{position:relative;min-height:100%;height:100%;padding:5.6cqw 6.5cqw 6cqw;border-radius:2.3cqw;background:linear-gradient(145deg,#fffaf0,#fff0d9);color:var(--ink);font-size:3.8cqw;line-height:1.55;font-weight:700;overflow:hidden}
+.letter-inner p{position:relative;margin:0 0 2.6cqw}.letter-inner .salutation{font-size:4.5cqw;font-weight:900;margin-bottom:3cqw}.salutation span,.signoff span{white-space:nowrap}
+.letter-inner .signoff{font-weight:900;margin-top:3cqw;color:#9d2638}
+.letter-sprig{position:absolute;color:#d9a441;opacity:.22;font-size:10cqw}.sprig-left{left:2%;bottom:1%}.sprig-right{right:3%;top:1%}
+.postmark{position:absolute;right:5%;bottom:3%;display:flex;flex-direction:column;align-items:center;gap:0;color:#b76b48;opacity:.7;transform:rotate(-9deg);border:1px solid currentColor;border-radius:50%;width:27%;aspect-ratio:1;justify-content:center;font-size:2.2cqw;line-height:1.1}.postmark strong{font-size:2.8cqw}.postmark small{font-size:1.4cqw;white-space:nowrap}
+.bottom-scene{position:absolute;left:0;right:0;bottom:0;height:34%;overflow:hidden}
+.snowbank{position:absolute;left:-10%;right:-10%;bottom:-7%;height:34%;background:linear-gradient(#f6f8ff,#cbd8f1);border-radius:50% 50% 0 0;box-shadow:0 -8px 35px #d9e8ff55}
+.pine{position:absolute;bottom:13%;font-size:45cqw;line-height:1;color:#102d35;text-shadow:8px 8px 0 #0b222e;opacity:.9}
+.pine-left{left:-12%;transform:scaleX(.75)}.pine-right{right:-14%;transform:scaleX(.75)}
+.lantern{position:absolute;bottom:24%;width:3.4%;height:6%;border-radius:40% 40% 25% 25%;background:linear-gradient(#ffe7a3,#ff9b45);box-shadow:0 0 20px 8px #ffaf5055;animation:float 17s ease-in-out infinite}
+.lantern:before{content:"";position:absolute;left:45%;top:-28%;height:30%;border-left:1px solid #ffe9a0}.lantern i{position:absolute;inset:18%;border-radius:50%;background:#fff5c7;filter:blur(3px)}
+.lantern-one{left:17%;animation-delay:-3s}.lantern-two{left:76%;bottom:12%;animation-delay:-9s}.lantern-three{left:88%;bottom:35%;animation-delay:-14s}
+@keyframes float{50%{translate:12px -50px;opacity:.55}100%{translate:18px -100px;opacity:0}}
+.sleigh{position:absolute;top:12%;left:-22%;font-size:8cqw;animation:sleigh 14s linear 6s infinite;white-space:nowrap}.sleigh span{font-size:4cqw;color:var(--gold)}
+@keyframes sleigh{0%{translate:0 10px}55%,100%{translate:150cqw -20px}}
+.snowflake{position:absolute;top:-3%;width:1cqw;height:1cqw;min-width:2px;min-height:2px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{translate:12px 145cqw}}
+.countdown-screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:33%;gap:4cqw;background:linear-gradient(180deg,#070d26f5,#2b3f78f5);text-align:center;transition:opacity .7s ease,visibility .7s ease}
+.countdown-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.gift{font-size:17cqw;line-height:1;filter:drop-shadow(0 8px 14px #0005)}
+.countdown-screen>p{margin:0;padding:0 8%;font-size:5.2cqw;line-height:1.45;font-weight:900}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;width:88%;margin-top:1cqw}
+.countdown div{padding:2.5cqw 0;border:1px solid #d9b56a;border-radius:3cqw;background:#ffffff12;backdrop-filter:blur(4px)}
+.countdown strong{display:block;color:#ffd97a;font-size:8.2cqw;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums}.countdown span{font-size:2.8cqw}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
