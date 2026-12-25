@@ -14,8 +14,8 @@ body{font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
 .stars,.snowflakes{position:absolute;inset:0;pointer-events:none}
 .star{position:absolute;color:var(--gold);animation:twinkle 1.7s ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.25;transform:scale(.72)}}
-.shooting-star{position:absolute;top:7%;right:-18%;width:20%;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(25deg);animation:shoot 9s linear infinite;opacity:0}
-@keyframes shoot{0%,75%{translate:0 0;opacity:0}80%{opacity:1}100%{translate:-75cqw 32cqw;opacity:0}}
+.shooting-star{position:absolute;top:7%;left:-22%;right:auto;width:20%;height:2px;background:linear-gradient(90deg,transparent,#fff 45%,#fff3c4);transform:rotate(25deg);animation:shoot 9s linear infinite;opacity:0}
+@keyframes shoot{0%,72%{translate:0 0;opacity:0}76%{opacity:1}100%{translate:calc(100cqw + 30cqw) 32cqw;opacity:0}}
 .greeting{position:absolute;top:8%;left:0;width:100%;height:22%;text-align:center;font-weight:900;line-height:1.02;text-shadow:0 3px 18px #fff3}
 .greeting-line{font-size:15.5cqw;letter-spacing:-.045em}
 .greeting-line.christmas{font-size:14.2cqw;margin-top:1.5cqw}
@@ -46,8 +46,14 @@ body{font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
 .lantern:before{content:"";position:absolute;left:45%;top:-28%;height:30%;border-left:1px solid #ffe9a0}.lantern i{position:absolute;inset:18%;border-radius:50%;background:#fff5c7;filter:blur(3px)}
 .lantern-one{left:17%;animation-delay:-3s}.lantern-two{left:76%;bottom:12%;animation-delay:-9s}.lantern-three{left:88%;bottom:35%;animation-delay:-14s}
 @keyframes float{50%{translate:12px -50px;opacity:.55}100%{translate:18px -100px;opacity:0}}
-.sleigh{position:absolute;top:12%;left:-22%;font-size:8cqw;animation:sleigh 14s linear 6s infinite;white-space:nowrap}.sleigh span{font-size:4cqw;color:var(--gold)}
-@keyframes sleigh{0%{translate:0 10px}55%,100%{translate:150cqw -20px}}
+
+
+
+
+to{translate:0 -5px;rotate:2deg}}
+50%{translate:0 -3px}}
+50%{translate:0 -2px}}
+8%{opacity:1}50%{transform:translateX(2cqw) translateY(-7px)}92%{opacity:1}100%{transform:translateX(112cqw) translateY(5px);opacity:0}}
 .snowflake{position:absolute;top:-3%;width:1cqw;height:1cqw;min-width:2px;min-height:2px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{translate:12px 145cqw}}
 .countdown-screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:33%;gap:4cqw;background:linear-gradient(180deg,#070d26f5,#2b3f78f5);text-align:center;transition:opacity .7s ease,visibility .7s ease}
@@ -58,3 +64,17 @@ body{font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
 .countdown div{padding:2.5cqw 0;border:1px solid #d9b56a;border-radius:3cqw;background:#ffffff12;backdrop-filter:blur(4px)}
 .countdown strong{display:block;color:#ffd97a;font-size:8.2cqw;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums}.countdown span{font-size:2.8cqw}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Original Christmas Papas motion */
+.wave{animation:papa-wave 1.8s ease-in-out infinite;transform-box:fill-box}
+.swing{animation:papa-swing 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes papa-wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(14deg)}}
+@keyframes papa-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.wave,.swing{animation:none!important}}
+
+/* Christmas Papas: position them against the lettering on the full canvas.
+   Coordinates are scaled from the original 540px-wide artwork, so they stay
+   aligned on narrow mobile screens as well. */
+.christmas-papa{position:absolute;z-index:5;overflow:visible;pointer-events:none}
+.papa-sitting{left:30.7407cqw;top:21.1111cqw;width:9.6296cqw;height:15.7407cqw}
+.papa-hanging{left:78.8889cqw;top:54.0741cqw;width:8.5185cqw;height:15.3704cqw}
